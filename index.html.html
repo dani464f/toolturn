@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolTurn | Buy & Sell Used Tools</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E5522D;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --success: #28A745;
+            --danger: #DC3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        .app-container {
+            min-height: 100vh;
+            background: var(--light);
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--light);
+            font-weight: 500;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        /* Button Styles */
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #003d6b;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 78, 137, 0.95), rgba(255, 107, 53, 0.85)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23004E89" width="1200" height="600"/><g fill="%23FF6B35" opacity="0.1"><circle cx="100" cy="100" r="80"/><circle cx="400" cy="300" r="100"/><circle cx="800" cy="150" r="120"/><circle cx="1000" cy="400" r="90"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 107, 53, 0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        /* Auth Forms */
+        .auth-container {
+            max-width: 450px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .auth-card h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Work Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+        
+        .auth-card button {
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .auth-toggle {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+        }
+        
+        .auth-toggle a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .auth-toggle a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            background: #fee;
+            color: var(--danger);
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--danger);
+            font-size: 0.9rem;
+        }
+        
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .content-header h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: var(--secondary);
+            letter-spacing: 2px;
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.2);
+        }
+        
+        /* Tool Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: scaleIn 0.5s ease-out backwards;
+        }
+        
+        .tool-card:nth-child(1) { animation-delay: 0.1s; }
+        .tool-card:nth-child(2) { animation-delay: 0.2s; }
+        .tool-card:nth-child(3) { animation-delay: 0.3s; }
+        .tool-card:nth-child(4) { animation-delay: 0.4s; }
+        .tool-card:nth-child(5) { animation-delay: 0.5s; }
+        .tool-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .tool-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255,255,255,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+        
+        .tool-content {
+            padding: 1.5rem;
+        }
+        
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        
+        .tool-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+        
+        .tool-price {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        
+        .tool-category {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tool-description {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .tool-seller {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .seller-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideUp 0.4s ease-out;
+        }
+        
+        @keyframes modalSlideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            letter-spacing: 2px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: #f0f0f0;
+            color: var(--dark);
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .modal-buttons button {
+            flex: 1;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray);
+        }
+        
+        .empty-state-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            letter-spacing: 1px;
+        }
+        
+        /* Success Message */
+        .success-message {
+            background: #d4edda;
+            color: var(--success);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--success);
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-bar {
+                max-width: 100%;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Tool icons for visual representation
+        const toolIcons = {
+            'Power Tools': '⚡',
+            'Hand Tools': '🔨',
+            'Garden Tools': '🌿',
+            'Automotive': '🔧',
+            'Woodworking': '🪚',
+            'Measuring': '📏',
+            'Other': '🛠️'
+        };
+        
+        function App() {
+            const [currentUser, setCurrentUser] = useState(null);
+            const [showAuth, setShowAuth] = useState(false);
+            const [isSignUp, setIsSignUp] = useState(false);
+            const [showListModal, setShowListModal] = useState(false);
+            const [tools, setTools] = useState([]);
+            const [searchQuery, setSearchQuery] = useState('');
+            const [authError, setAuthError] = useState('');
+            const [successMessage, setSuccessMessage] = useState('');
+            
+            // Form states
+            const [authForm, setAuthForm] = useState({ email: '', password: '', name: '' });
+            const [listingForm, setListingForm] = useState({
+                title: '',
+                description: '',
+                price: '',
+                category: 'Power Tools',
+                condition: 'Good'
+            });
+            
+            // Load data from localStorage
+            useEffect(() => {
+                const savedUser = localStorage.getItem('currentUser');
+                const savedTools = localStorage.getItem('tools');
+                
+                if (savedUser) {
+                    setCurrentUser(JSON.parse(savedUser));
+                }
+                
+                if (savedTools) {
+                    setTools(JSON.parse(savedTools));
+                } else {
+                    // Sample tools if none exist
+                    const sampleTools = [
+                        {
+                            id: Date.now() + 1,
+                            title: 'DeWalt Cordless Drill',
+                            description: 'Barely used 20V cordless drill with battery and charger. Perfect condition.',
+                            price: 89,
+                            category: 'Power Tools',
+                            condition: 'Like New',
+                            seller: 'John Demo',
+                            sellerId: 'demo',
+                            createdAt: Date.now()
+                        },
+                        {
+                            id: Date.now() + 2,
+                            title: 'Craftsman Socket Set',
+                            description: 'Complete 120-piece socket set. Missing a few sockets but mostly complete.',
+                            price: 45,
+                            category: 'Hand Tools',
+                            condition: 'Good',
+                            seller: 'Sarah Demo',
+                            sellerId: 'demo2',
+                            createdAt: Date.now()
+                        },
+                        {
+                            id: Date.now() + 3,
+                            title: 'Electric Hedge Trimmer',
+                            description: 'Works great, just upgraded to a better model. Blade is sharp.',
+                            price: 35,
+                            category: 'Garden Tools',
+                            condition: 'Good',
+                            seller: 'Mike Demo',
+                            sellerId: 'demo3',
+                            createdAt: Date.now()
+                        }
+                    ];
+                    setTools(sampleTools);
+                    localStorage.setItem('tools', JSON.stringify(sampleTools));
+                }
+            }, []);
+            
+            // Authentication handlers
+            const handleAuth = (e) => {
+                e.preventDefault();
+                setAuthError('');
+                
+                if (isSignUp) {
+                    // Sign up
+                    if (!authForm.name || !authForm.email || !authForm.password) {
+                        setAuthError('All fields are required');
+                        return;
+                    }
+                    
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    
+                    if (users.find(u => u.email === authForm.email)) {
+                        setAuthError('Email already registered');
+                        return;
+                    }
+                    
+                    const newUser = {
+                        id: Date.now().toString(),
+                        name: authForm.name,
+                        email: authForm.email,
+                        password: authForm.password // In production, hash this!
+                    };
+                    
+                    users.push(newUser);
+                    localStorage.setItem('users', JSON.stringify(users));
+                    localStorage.setItem('currentUser', JSON.stringify(newUser));
+                    setCurrentUser(newUser);
+                    setShowAuth(false);
+                    setSuccessMessage('Account created successfully!');
+                    setTimeout(() => setSuccessMessage(''), 3000);
+                } else {
+                    // Sign in
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    const user = users.find(u => u.email === authForm.email && u.password === authForm.password);
+                    
+                    if (user) {
+                        localStorage.setItem('currentUser', JSON.stringify(user));
+                        setCurrentUser(user);
+                        setShowAuth(false);
+                        setSuccessMessage('Welcome back!');
+                        setTimeout(() => setSuccessMessage(''), 3000);
+                    } else {
+                        setAuthError('Invalid email or password');
+                    }
+                }
+                
+                setAuthForm({ email: '', password: '', name: '' });
+            };
+            
+            const handleLogout = () => {
+                localStorage.removeItem('currentUser');
+                setCurrentUser(null);
+                setSuccessMessage('Logged out successfully');
+                setTimeout(() => setSuccessMessage(''), 3000);
+            };
+            
+            // Listing handlers
+            const handleListTool = (e) => {
+                e.preventDefault();
+                
+                if (!listingForm.title || !listingForm.price) {
+                    return;
+                }
+                
+                const newTool = {
+                    id: Date.now(),
+                    ...listingForm,
+                    price: parseFloat(listingForm.price),
+                    seller: currentUser.name,
+                    sellerId: currentUser.id,
+                    createdAt: Date.now()
+                };
+                
+                const updatedTools = [newTool, ...tools];
+                setTools(updatedTools);
+                localStorage.setItem('tools', JSON.stringify(updatedTools));
+                
+                setShowListModal(false);
+                setListingForm({
+                    title: '',
+                    description: '',
+                    price: '',
+                    category: 'Power Tools',
+                    condition: 'Good'
+                });
+                setSuccessMessage('Tool listed successfully!');
+                setTimeout(() => setSuccessMessage(''), 3000);
+            };
+            
+            const handleDeleteTool = (toolId) => {
+                const updatedTools = tools.filter(t => t.id !== toolId);
+                setTools(updatedTools);
+                localStorage.setItem('tools', JSON.stringify(updatedTools));
+                setSuccessMessage('Tool deleted successfully');
+                setTimeout(() => setSuccessMessage(''), 3000);
+            };
+            
+            // Filter tools based on search
+            const filteredTools = tools.filter(tool =>
+                tool.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                tool.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                tool.category.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+            
+            return (
+                <div className="app-container">
+                    <header>
+                        <div className="header-content">
+                            <div className="logo">TOOL<span>TURN</span></div>
+                            <div className="nav-buttons">
+                                {currentUser ? (
+                                    <>
+                                        <div className="user-info">
+                                            <div className="user-avatar">
+                                                {currentUser.name.charAt(0).toUpperCase()}
+                                            </div>
+                                            <span>{currentUser.name}</span>
+                                        </div>
+                                        <button className="btn-primary" onClick={() => setShowListModal(true)}>
+                                            List a Tool
+                                        </button>
+                                        <button className="btn-outline" onClick={handleLogout}>
+                                            Logout
+                                        </button>
+                                    </>
+                                ) : (
+                                    <button className="btn-primary" onClick={() => setShowAuth(true)}>
+                                        Sign In / Sign Up
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    </header>
+                    
+                    {!currentUser && !showAuth && (
+                        <div className="hero">
+                            <div className="hero-content">
+                                <h1>BUY & SELL USED TOOLS</h1>
+                                <p>Your marketplace for quality pre-owned tools. Save money, reduce waste, find exactly what you need.</p>
+                                <button className="btn-primary" onClick={() => setShowAuth(true)}>
+                                    Get Started
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                    
+                    {showAuth && !currentUser && (
+                        <div className="auth-container">
+                            <div className="auth-card">
+                                <h2>{isSignUp ? 'Create Account' : 'Welcome Back'}</h2>
+                                {authError && <div className="error-message">{authError}</div>}
+                                <form onSubmit={handleAuth}>
+                                    {isSignUp && (
+                                        <div className="form-group">
+                                            <label>Full Name</label>
+                                            <input
+                                                type="text"
+                                                value={authForm.name}
+                                                onChange={(e) => setAuthForm({...authForm, name: e.target.value})}
+                                                placeholder="Enter your name"
+                                            />
+                                        </div>
+                                    )}
+                                    <div className="form-group">
+                                        <label>Email</label>
+                                        <input
+                                            type="email"
+                                            value={authForm.email}
+                                            onChange={(e) => setAuthForm({...authForm, email: e.target.value})}
+                                            placeholder="Enter your email"
+                                            required
+                                        />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Password</label>
+                                        <input
+                                            type="password"
+                                            value={authForm.password}
+                                            onChange={(e) => setAuthForm({...authForm, password: e.target.value})}
+                                            placeholder="Enter your password"
+                                            required
+                                        />
+                                    </div>
+                                    <button type="submit" className="btn-primary">
+                                        {isSignUp ? 'Create Account' : 'Sign In'}
+                                    </button>
+                                </form>
+                                <div className="auth-toggle">
+                                    {isSignUp ? 'Already have an account? ' : "Don't have an account? "}
+                                    <a onClick={() => {
+                                        setIsSignUp(!isSignUp);
+                                        setAuthError('');
+                                    }}>
+                                        {isSignUp ? 'Sign In' : 'Sign Up'}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    
+                    {currentUser && (
+                        <div className="main-content">
+                            {successMessage && <div className="success-message">{successMessage}</div>}
+                            
+                            <div className="content-header">
+                                <h2>Browse Tools</h2>
+                                <div className="search-bar">
+                                    <input
+                                        type="text"
+                                        placeholder="Search tools, categories, sellers..."
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                    />
+                                </div>
+                            </div>
+                            
+                            {filteredTools.length === 0 ? (
+                                <div className="empty-state">
+                                    <div className="empty-state-icon">🔍</div>
+                                    <h3>No Tools Found</h3>
+                                    <p>{searchQuery ? 'Try a different search term' : 'Be the first to list a tool!'}</p>
+                                </div>
+                            ) : (
+                                <div className="tools-grid">
+                                    {filteredTools.map(tool => (
+                                        <div key={tool.id} className="tool-card">
+                                            <div className="tool-image">
+                                                {toolIcons[tool.category]}
+                                            </div>
+                                            <div className="tool-content">
+                                                <div className="tool-category">{tool.category}</div>
+                                                <div className="tool-header">
+                                                    <div>
+                                                        <div className="tool-title">{tool.title}</div>
+                                                    </div>
+                                                    <div className="tool-price">${tool.price}</div>
+                                                </div>
+                                                <div className="tool-description">{tool.description}</div>
+                                                <div className="tool-seller">
+                                                    <div className="seller-avatar">
+                                                        {tool.seller.charAt(0).toUpperCase()}
+                                                    </div>
+                                                    <span>Listed by {tool.seller}</span>
+                                                </div>
+                                                {tool.sellerId === currentUser.id && (
+                                                    <button 
+                                                        className="btn-danger" 
+                                                        style={{width: '100%', marginTop: '1rem'}}
+                                                        onClick={() => handleDeleteTool(tool.id)}
+                                                    >
+                                                        Delete Listing
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    )}
+                    
+                    {showListModal && (
+                        <div className="modal-overlay" onClick={() => setShowListModal(false)}>
+                            <div className="modal" onClick={(e) => e.stopPropagation()}>
+                                <div className="modal-header">
+                                    <h2>List Your Tool</h2>
+                                    <button className="close-btn" onClick={() => setShowListModal(false)}>×</button>
+                                </div>
+                                <div className="modal-body">
+                                    <form onSubmit={handleListTool}>
+                                        <div className="form-group">
+                                            <label>Tool Name *</label>
+                                            <input
+                                                type="text"
+                                                value={listingForm.title}
+                                                onChange={(e) => setListingForm({...listingForm, title: e.target.value})}
+                                                placeholder="e.g., DeWalt Cordless Drill"
+                                                required
+                                            />
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Description</label>
+                                            <input
+                                                type="text"
+                                                value={listingForm.description}
+                                                onChange={(e) => setListingForm({...listingForm, description: e.target.value})}
+                                                placeholder="Describe the condition, features, etc."
+                                            />
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Price ($) *</label>
+                                            <input
+                                                type="number"
+                                                step="0.01"
+                                                value={listingForm.price}
+                                                onChange={(e) => setListingForm({...listingForm, price: e.target.value})}
+                                                placeholder="0.00"
+                                                required
+                                            />
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Category</label>
+                                            <select 
+                                                value={listingForm.category}
+                                                onChange={(e) => setListingForm({...listingForm, category: e.target.value})}
+                                                style={{
+                                                    width: '100%',
+                                                    padding: '1rem',
+                                                    border: '2px solid #e0e0e0',
+                                                    borderRadius: '10px',
+                                                    fontSize: '1rem',
+                                                    fontFamily: 'Work Sans, sans-serif'
+                                                }}
+                                            >
+                                                {Object.keys(toolIcons).map(cat => (
+                                                    <option key={cat} value={cat}>{cat}</option>
+                                                ))}
+                                            </select>
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Condition</label>
+                                            <select 
+                                                value={listingForm.condition}
+                                                onChange={(e) => setListingForm({...listingForm, condition: e.target.value})}
+                                                style={{
+                                                    width: '100%',
+                                                    padding: '1rem',
+                                                    border: '2px solid #e0e0e0',
+                                                    borderRadius: '10px',
+                                                    fontSize: '1rem',
+                                                    fontFamily: 'Work Sans, sans-serif'
+                                                }}
+                                            >
+                                                <option value="Like New">Like New</option>
+                                                <option value="Good">Good</option>
+                                                <option value="Fair">Fair</option>
+                                                <option value="For Parts">For Parts</option>
+                                            </select>
+                                        </div>
+                                        <div className="modal-buttons">
+                                            <button type="button" className="btn-secondary" onClick={() => setShowListModal(false)}>
+                                                Cancel
+                                            </button>
+                                            <button type="submit" className="btn-primary">
+                                                List Tool
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+        
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
